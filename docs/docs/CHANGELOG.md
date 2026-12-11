@@ -13,6 +13,53 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- This changes the project to: -->
 
+## v1.29.0: Y'mhitra Rhul
+
+This is a fairly minor release. The biggest improvements are in the WebAssembly department under the "Performance" header.
+
+The strict session binding patch has been reverted as it has caused more issues than it fixed. A future approach will be opt-in in the policy file.
+
+### Sponsors
+
+- Add Pawb Social LLC to the README and documentation Gold Tier sponsors and add a repository skill for sponsor logo submissions.
+
+### Localization
+
+- Add Slovak (sk) localization.
+
+### Performance
+
+- Add a third WASM compilation tier: `mvp` that contains WebAssembly MVP only semantics. These modules sacrifice all possible performance gains for compatibility. Fixes [#2126](https://github.com/TecharoHQ/anubis/issues/2126).
+- When using the wasm `sha256` challenge, Anubis now attempts to solve 4 challenges at once using the [`simd128` extension](https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/SIMD). In naive testing, this makes my hardware solve challenges twice to 3x as fast.
+
+### Fixed
+
+- Adds Max-Age expiry to the client's cookie to prevent clients with a skewed clock (being ahead) to immediately expire cookies when the TTL is shorter than the time skew.
+- Reject non-finite (`NaN`, `Inf`), negative, and excessively large `elapsedTime` values during proof-of-work and WebAssembly challenge validation so client-controlled inputs cannot poison the `anubis_time_taken` Prometheus histogram.
+- With `--preserve-referer-query-param`, visits from Google, Bing, DuckDuckGo, Yahoo and Ecosia are now tagged as `<engine> / organic`: `utm_source` is set to the engine name (except for Ecosia, whose source is set to `ecosia.org`, matching Google Analytics) and `utm_medium` is set to `organic` instead of `referral`.
+- Anubis now also leaves the post-challenge redirect URL alone when it contains `gbraid` or `wbraid`, in addition to other parameters that carry campaign or referrer attribution.
+- The wasm2js flow now properly updates the progress bar.
+- Revert the strict session binding patch in the previous release as it was causing more problems than it fixed. A better approach will be worked on in the future.
+- Make localization failures non-fatal. Missing translations (including through fallback languages) will show the message ID instead, so if you see underscored_messages_like_this then there's something missing in the catalogs.
+
+### Security
+
+- Anubis releases are now signed using the GPG key [`6E0A732DA389BD84A94671A950DECCC1CAFDD9B6`](./developer/crypto/package-signing-2026-12-05.asc). For more information about how Anubis uses GPG, please see the [Cryptography assets for the Anubis project](./developer/crypto/) page in the documentation.
+- Instead of signing each release asset individually, the Blake2b, sha256, and sha512 checksums of all release assets are clearsigned using the aforementioned GPG key in `DIGEST.b2sum`, `DIGEST.sha256`, and `DIGEST.sha512` files.
+
+#### golang.org/x/net -> v0.62.0 for CVE-2026-97045, CVE-2026-78661
+
+Bump [golang.org/x/net](https://pkg.go.dev/golang.org/x/net) to [v0.62.0](https://github.com/golang/net/releases/tag/v0.62.0) in response to the following security advisories:
+
+- [CVE-2026-97045](https://github.com/golang/go/issues/82622): HTML raw-text rendering across namespace transitions.
+- [CVE-2026-78661](https://github.com/golang/go/issues/82224): quadratic text-node coalescing during HTML parsing.
+
+Note that from the Anubis threat model, this is not seen as particularly problematic because Anubis assumes that the backend is trusted or at least that it's notably difficult for a threat actor to cause the OpenGraph parser to fail in this particular manner. Additionally, this requires an administrator to explicitly enable OpenGraph support, so it is additionally seen as not particularly problematic.
+
+### Fixed
+
+- Fix `anubis --healthcheck` when the metrics server is bound to a unix socket or to a `host:port` address ([#2003](https://github.com/TecharoHQ/anubis/issues/2003)). The health check now dials the configured metrics network and address, honors the `metrics` block of the policy file (which takes precedence over `METRICS_BIND`, matching the server), and sends metrics basic auth credentials when configured.
+
 ## v1.28.2: Wuk Lamat Echo 2
 
 - Add Catalan (ca) localization.

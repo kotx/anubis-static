@@ -48,6 +48,7 @@ bingbot
 Bitcoin
 bitness
 bitrate
+bitselect
 blocklist
 blocklists
 Bluesky
@@ -73,6 +74,7 @@ caninetools
 canonialheader
 Cardyb
 CAs
+cdylib
 celchecker
 celphase
 cerr
@@ -93,6 +95,8 @@ cidranger
 ckie
 clampip
 CLAUDE
+clearsign
+clearsigned
 cloudflare
 cloudsolutions
 Codespaces
@@ -104,6 +108,7 @@ containerregistry
 cooldown
 coreutils
 Cotoyogi
+cranelift
 Cromite
 cromulent
 crt
@@ -113,6 +118,7 @@ cssload
 CSSURL
 Ctarget
 CUDA
+cwebp
 dacl
 daemonizing
 databento
@@ -150,8 +156,11 @@ droneblresponse
 dropin
 dsilence
 duckduckbot
+duckduckgo
 echaro
+ecosia
 eerror
+elif
 ellenjoe
 emacs
 embe
@@ -204,6 +213,7 @@ fullchain
 fvbommel
 gaissmai
 Galvus
+gbraid
 gclid
 gdead
 gdeadbee
@@ -271,6 +281,7 @@ iaskspider
 iaso
 iat
 icacls
+icann
 ifm
 imafdcsu
 Imagesift
@@ -308,6 +319,7 @@ Keyfunc
 keypair
 keypairreloader
 KHTML
+kilohashes
 kinda
 Kitesurf
 kpr
@@ -345,6 +357,7 @@ mcr
 memes
 metarefresh
 metrix
+mhash
 mimi
 Minfilia
 minica
@@ -395,6 +408,7 @@ nolint
 NONINFRINGEMENT
 nontrapping
 nosleep
+notbing
 nullglob
 oci
 OCOB
@@ -415,11 +429,13 @@ pagegen
 palemoon
 Pangu
 Papalymo
+paplay
 paranoidly
 parseable
 passthrough
 Passthru
 Patreon
+Pawb
 perplexitybot
 pgrep
 phrik
@@ -502,6 +518,7 @@ shirou
 shoneypot
 shopt
 Sidetrade
+signext
 simprint
 Siri
 sitemap
@@ -580,6 +597,7 @@ unbreakdocker
 Uncacheable
 unfeatures
 unifiedjs
+uninlined
 unintrusive
 unipromos
 unixhttpd
@@ -617,6 +635,7 @@ WAIFU
 Warde
 wasmtime
 wazero
+wbraid
 wcg
 webapps
 weblate
@@ -663,6 +682,7 @@ Yda
 yeet
 yeetfile
 yourdomain
+yubikey
 yyz
 Zenos
 zizmor
